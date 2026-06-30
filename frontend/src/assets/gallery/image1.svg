@@ -1,0 +1,19 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D8E9D0"/>
+      <stop offset="100%" stop-color="#7AA27A"/>
+    </linearGradient>
+    <filter id="blur1" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#g1)"/>
+  <circle cx="260" cy="260" r="120" fill="white" fill-opacity="0.12" filter="url(#blur1)"/>
+  <circle cx="860" cy="190" r="90" fill="white" fill-opacity="0.14" filter="url(#blur1)"/>
+  <circle cx="980" cy="620" r="180" fill="white" fill-opacity="0.08" filter="url(#blur1)"/>
+  <rect x="120" y="540" width="520" height="240" rx="32" fill="white" fill-opacity="0.22"/>
+  <rect x="500" y="240" width="520" height="320" rx="42" fill="white" fill-opacity="0.12"/>
+  <text x="110" y="320" font-family="Inter, sans-serif" font-size="68" font-weight="700" fill="#ffffff" letter-spacing="0.02em">Natural Ingredients</text>
+  <text x="110" y="390" font-family="Inter, sans-serif" font-size="28" fill="#ffffff" opacity="0.85">A calm visual study of natural texture and craft.</text>
+</svg>

@@ -1,0 +1,36 @@
+[
+  {
+    "footerDescription": "Crafting 100% pure, wood-pressed oils using traditional stone and wooden ghani techniques.",
+    "footerAddress": "Coimbatore, Tamil Nadu",
+    "footerPhone": "+91 98765 43210",
+    "footerEmail": "support@trinityorganics.in",
+    "instagramLink": "https://www.instagram.com/trinityorganics7",
+    "facebookLink": "https://www.facebook.com/trinityorganics7",
+    "googleMapsEmbedUrl": "https://maps.google.com/maps?q=Coimbatore%2C%20Tamil%20Nadu&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    "promoBannerText": "Welcome to Trinity Organics! Get 10% off your first purchase.",
+    "promoBannerEnabled": true,
+    "metaPixelId": "TEST_PIXEL_123",
+    "socialLinks": [
+      {
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/trinityorganics7?igsh=N3E4enJ4eGhoYzFm"
+      },
+      {
+        "platform": "Facebook",
+        "url": "https://www.facebook.com/trinityorganics7"
+      },
+      {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/@trinityorganics"
+      }
+    ],
+    "createdAt": "2026-06-25T07:14:25.668Z",
+    "updatedAt": "2026-06-30T09:08:10.528Z",
+    "promotions": [
+      "Welcome to Trinity Organics! Pure Wood-Pressed Oils for a Healthier Life."
+    ],
+    "navLinks": [],
+    "footerLinks": [],
+    "_id": "6c04c78c5a9bb96f30f30bf2"
+  }
+]

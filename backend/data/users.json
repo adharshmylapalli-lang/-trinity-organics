@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Adharsh",
+    "email": "admin@trinityorganics.com",
+    "phone": "7981660267",
+    "password": "$2a$10$RYMkI920zYTe0Hunwp22JeWhlXdz5an2RcnAeIpI.YBcPtphGahgS",
+    "address": {
+      "street": "123 Ghani Street, Gandhipuram",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "zipCode": "641001",
+      "phone": "7981660267"
+    },
+    "isAdmin": true,
+    "_id": "0231cdcdf0995596a2546875",
+    "createdAt": "2026-06-25T08:07:52.885Z",
+    "updatedAt": "2026-06-25T08:07:52.885Z"
+  },
+  {
+    "name": "Rahul Sharma",
+    "email": "rahul@gmail.com",
+    "phone": "9811223344",
+    "password": "$2a$10$p9SQIhVKuB/V5o9GyJvFU.IUXqorHWpNZGB8Wd/gsOb9TwySdCamy",
+    "address": {
+      "street": "45 Park Avenue, Connaught Place",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "zipCode": "110001",
+      "phone": "9811223344"
+    },
+    "isAdmin": false,
+    "_id": "443c7c8863be0bf78af7ed9a",
+    "createdAt": "2026-06-25T08:07:53.101Z",
+    "updatedAt": "2026-06-25T08:07:53.101Z"
+  }
+]
