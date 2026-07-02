@@ -111,20 +111,20 @@ export default function Gallery() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-cream dark:bg-[#0c130e] text-charcoal dark:text-cream transition-colors duration-300">
+    <div className="min-h-screen bg-cream text-charcoal">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header Section */}
         <header className="mb-14 text-left">
-          <Link to="/" className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-secondary dark:text-accent hover:text-primary dark:hover:text-white transition-colors">
+          <Link to="/" className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-secondary hover:text-primary transition-colors">
             <ArrowLeft className="h-4 w-4" /> Back Home
           </Link>
 
           <div className="mt-8 max-w-3xl space-y-4">
-            <span className="text-[11px] uppercase tracking-[0.45em] text-secondary dark:text-accent font-bold">Gallery Showcase</span>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-primary dark:text-white font-heading leading-tight">
+            <span className="text-[11px] uppercase tracking-[0.45em] text-secondary font-bold">Gallery Showcase</span>
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-primary font-heading leading-tight">
               A refined portfolio of natural textures, botanical light, and disciplined composition.
             </h1>
-            <p className="text-sm text-charcoal/80 dark:text-cream/70 leading-relaxed max-w-2xl font-light">
+            <p className="text-sm text-charcoal/80 leading-relaxed max-w-2xl font-light">
               Every frame is curated with organic rhythm, soft curves, and premium spacing to showcase the authentic craftsmanship and agricultural heritage of Trinity Organics.
             </p>
           </div>
@@ -145,7 +145,7 @@ export default function Gallery() {
                 onClick={() => setSelectedImage(item)}
               >
                 {/* Irregular Premium Container */}
-                <div className={`relative overflow-hidden bg-cream-dark/20 dark:bg-white/5 border border-cream-dark dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 ${item.shapeClass}`}>
+                <div className={`relative overflow-hidden bg-cream-dark/20 border border-cream-dark shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 ${item.shapeClass}`}>
                   <img
                     src={item.src}
                     alt={item.alt}
@@ -164,13 +164,13 @@ export default function Gallery() {
 
                 {/* Typography Metadata Below Container */}
                 <div className="mt-4 px-2 text-left space-y-1">
-                  <span className="text-[10px] uppercase tracking-widest text-secondary dark:text-accent font-bold">
+                  <span className="text-[10px] uppercase tracking-widest text-secondary font-bold">
                     {item.category}
                   </span>
-                  <h2 className="text-base font-bold text-primary dark:text-white leading-tight">
+                  <h2 className="text-base font-bold text-primary leading-tight">
                     {item.title}
                   </h2>
-                  <p className="text-xs text-charcoal/70 dark:text-cream/60 leading-relaxed font-light line-clamp-2">
+                  <p className="text-xs text-charcoal/70 leading-relaxed font-light line-clamp-2">
                     {item.caption}
                   </p>
                 </div>
@@ -185,7 +185,7 @@ export default function Gallery() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-fade-in"
             onClick={() => setSelectedImage(null)}
           >
-            <div className="relative max-w-4xl max-h-[90vh] bg-white dark:bg-[#0c130e] p-2 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+            <div className="relative max-w-4xl max-h-[90vh] bg-white p-2 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
               <div className="max-w-2xl flex items-center justify-center bg-cream/10">
                 <img 
                   src={selectedImage.src} 
@@ -194,14 +194,14 @@ export default function Gallery() {
                 />
               </div>
               <div className="p-6 md:w-80 flex flex-col justify-center text-left space-y-4">
-                <span className="text-[10px] uppercase tracking-[0.25em] text-secondary dark:text-accent font-bold">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-secondary font-bold">
                   {selectedImage.category}
                 </span>
-                <h3 className="text-2xl font-bold font-heading text-primary dark:text-white">
+                <h3 className="text-2xl font-bold font-heading text-primary">
                   {selectedImage.title}
                 </h3>
                 <div className="h-0.5 w-12 bg-accent" />
-                <p className="text-xs leading-relaxed text-charcoal/80 dark:text-cream/70 font-light">
+                <p className="text-xs leading-relaxed text-charcoal/80 font-light">
                   {selectedImage.caption}
                 </p>
                 <p className="text-[10px] text-secondary font-light">

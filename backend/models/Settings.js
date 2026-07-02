@@ -69,8 +69,7 @@ const settingsSchema = new mongoose.Schema(
         { label: 'Home', path: '/' },
         { label: 'Shop Oils', path: '/shop' },
         { label: 'About Us', path: '/about' },
-        { label: 'Contact', path: '/contact' },
-        { label: 'Collaborate', path: '/collaborate' }
+        { label: 'Contact', path: '/contact' }
       ]
     },
     footerLinks: {

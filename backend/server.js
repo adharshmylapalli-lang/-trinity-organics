@@ -8,7 +8,6 @@ const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const settingsRoutes = require('./routes/settingsRoutes');
-const collabRoutes = require('./routes/collabRoutes');
 
 // Load env vars
 dotenv.config();
@@ -32,7 +31,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/settings', settingsRoutes);
-app.use('/api/collab', collabRoutes);
 
 // Serve static assets from frontend build
 const path = require('path');

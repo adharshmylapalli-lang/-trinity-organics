@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
-  Menu, X, Leaf, MapPin, Sun, Moon, Home, Image, Info, Phone, Users, LayoutDashboard, ChevronLeft, ChevronRight
+  Menu, X, MapPin, Home, Image, Info, Phone, LayoutDashboard, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { getMapsUrls } from '../utils/maps';
 import { API_URL } from '../utils/apiConfig';
@@ -67,14 +67,13 @@ const getSocialIcon = (platform, className = "h-4 w-4") => {
   );
 };
 
-const getIconForPath = (path, HomeIcon = Home, GalleryIcon = Image, InfoIcon = Info, PhoneIcon = Phone, UsersIcon = Users) => {
+const getIconForPath = (path, HomeIcon = Home, GalleryIcon = Image, InfoIcon = Info, PhoneIcon = Phone) => {
   const p = (path || '').toLowerCase().trim();
   if (p === '/' || p.includes('home')) return HomeIcon;
   if (p.includes('gallery')) return GalleryIcon;
   if (p.includes('shop')) return GalleryIcon;
   if (p.includes('about')) return InfoIcon;
   if (p.includes('contact')) return PhoneIcon;
-  if (p.includes('collab')) return UsersIcon;
   return InfoIcon;
 };
 
@@ -92,23 +91,12 @@ export default function Navbar() {
     googleMapsEmbedUrl: ''
   });
 
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
   const { isAdmin } = useAuth();
   const adminPanelUrl = '/admin';
 
   useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
+    document.documentElement.classList.remove('dark');
+  }, []);
 
   const toggleSidebar = () => {
     setIsCollapsed((prev) => {
@@ -199,7 +187,7 @@ export default function Navbar() {
           return {
             path,
             label,
-            icon: getIconForPath(path, Home, Image, Info, Phone, Users)
+            icon: getIconForPath(path, Home, Image, Info, Phone)
           };
         })
     : [
@@ -207,7 +195,6 @@ export default function Navbar() {
         { path: '/gallery', label: 'Gallery Showcase', icon: Image },
         { path: '/about', label: 'About Us', icon: Info },
         { path: '/contact', label: 'Contact', icon: Phone },
-        { path: '/collaborate', label: 'Collaborate', icon: Users },
       ];
 
   return (
@@ -229,7 +216,7 @@ export default function Navbar() {
           {/* Logo Section */}
           <div className={`flex items-center space-x-3 md:flex-col ${isCollapsed ? 'md:items-center' : 'md:items-start'} md:space-x-0 md:space-y-4`}>
             <Link to="/" className="flex items-center space-x-2 group">
-              <Leaf className="h-6 w-6 text-accent group-hover:rotate-12 transition-transform duration-300" />
+              <img src="/logo.png" alt="Trinity Organics Logo" className="h-7 w-7 object-contain transition-transform duration-300 group-hover:rotate-12" />
               {!isCollapsed && (
                 <span className="font-heading text-lg font-bold tracking-widest text-white block">TRINITY</span>
               )}
@@ -262,15 +249,6 @@ export default function Navbar() {
 
           {/* Mobile Action Controls */}
           <div className="flex items-center space-x-3 md:hidden">
-            {/* Theme Toggle Mobile */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 text-cream/90 hover:text-accent rounded-full transition-colors focus:outline-none"
-              title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
-            >
-              {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
-            </button>
-
             {/* Menu Toggle Mobile */}
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -316,25 +294,6 @@ export default function Navbar() {
       {/* Desktop Footer Action Panel (Sidebar Bottom) */}
       <div className={`hidden md:flex flex-col ${isCollapsed ? 'items-center space-y-5 p-4' : 'space-y-5 p-6'} border-t border-white/10 bg-primary-dark/50`}>
         
-        {/* Theme Toggle Button */}
-        <button
-          onClick={toggleTheme}
-          className="flex items-center space-x-3 text-cream/90 hover:text-accent text-xs font-semibold uppercase tracking-wider py-1 focus:outline-none transition-colors"
-          title={isCollapsed ? `Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode` : ""}
-        >
-          {theme === 'light' ? (
-            <>
-              <Moon className="h-4 w-4 text-accent" />
-              {!isCollapsed && <span>Dark Mode</span>}
-            </>
-          ) : (
-            <>
-              <Sun className="h-4 w-4 text-accent" />
-              {!isCollapsed && <span>Light Mode</span>}
-            </>
-          )}
-        </button>
-
         {/* Social Media Links */}
         <div className={`flex ${isCollapsed ? 'flex-col space-y-2' : 'flex-row space-x-2'} items-center pt-3 border-t border-white/10 w-full justify-center`}>
           {socialLinksToUse.map((link, idx) => (
@@ -371,7 +330,7 @@ export default function Navbar() {
                 className="flex items-center space-x-2"
                 onClick={() => setIsOpen(false)}
               >
-                <Leaf className="h-6 w-6 text-accent" />
+                <img src="/logo.png" alt="Trinity Organics Logo" className="h-7 w-7 object-contain" />
                 <span className="font-heading text-base font-bold tracking-widest text-white">TRINITY</span>
               </Link>
               <button
@@ -402,28 +361,6 @@ export default function Navbar() {
 
             {/* Drawer Bottom Actions */}
             <div className="mt-auto pt-6 border-t border-white/10 space-y-5">
-              {/* Theme Toggle Mobile Drawer */}
-              <button
-                onClick={() => {
-                  toggleTheme();
-                  setIsOpen(false);
-                }}
-                className="flex items-center space-x-3 text-cream/90 hover:text-accent text-xs font-semibold uppercase tracking-wider py-1 focus:outline-none transition-colors"
-              >
-                {theme === 'light' ? (
-                  <>
-                    <Moon className="h-5 w-5 text-accent" />
-                    <span>Dark Mode</span>
-                  </>
-                ) : (
-                  <>
-                    <Sun className="h-5 w-5 text-accent" />
-                    <span>Light Mode</span>
-                  </>
-                )}
-              </button>
-
-              {/* User Account Mobile */}
               {/* Drawer Social Links */}
               <div className="flex items-center space-x-3 pt-3">
                 {socialLinksToUse.map((link, idx) => (

@@ -61,8 +61,7 @@ function readData(fileName) {
           { label: 'Home', path: '/' },
           { label: 'Shop Oils', path: '/shop' },
           { label: 'About Us', path: '/about' },
-          { label: 'Contact', path: '/contact' },
-          { label: 'Collaborate', path: '/collaborate' }
+          { label: 'Contact', path: '/contact' }
         ],
         footerLinks: [
           { label: 'Home', path: '/' },
@@ -277,12 +276,10 @@ const Product = createMockModel('Product', 'products.json');
 const User = createMockModel('User', 'users.json');
 const Order = createMockModel('Order', 'orders.json');
 const Settings = createMockModel('Settings', 'settings.json');
-const Collab = createMockModel('Collab', 'collabs.json');
 
 module.exports = {
   Product,
   User,
   Order,
-  Settings,
-  Collab
+  Settings
 };

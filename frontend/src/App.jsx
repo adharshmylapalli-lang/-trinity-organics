@@ -9,7 +9,6 @@ import { API_URL } from './utils/apiConfig';
 import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import Collaborate from './pages/Collaborate';
 import Gallery from './pages/Gallery';
 import Chatbot from './components/Chatbot';
 
@@ -80,7 +79,7 @@ export default function App() {
             );
           })()
         )}
-        <div className="flex flex-col md:flex-row min-h-screen bg-cream dark:bg-[#0c130e] text-charcoal dark:text-cream transition-colors duration-300">
+        <div className="flex flex-col md:flex-row min-h-screen bg-cream text-charcoal">
           {/* Navigation Header / Sidebar */}
           <Navbar />
 
@@ -93,7 +92,6 @@ export default function App() {
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
-                <Route path="/collaborate" element={<Collaborate />} />
                 <Route path="*" element={<Navigate to="/gallery" replace />} />
               </Routes>
             </main>
